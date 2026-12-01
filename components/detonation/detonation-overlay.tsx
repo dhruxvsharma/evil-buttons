@@ -2,8 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { eggProgress } from "@/components/easter-eggs/eggs";
-import { openEggHunt } from "@/components/easter-eggs/hunt-store";
 import type { DetonationOrigin } from "./events";
 
 /*
@@ -256,9 +254,7 @@ export default function DetonationOverlay({
   const phaseRef = useRef<Phase>("burning");
   const rebuildRef = useRef<{ start: number; from: number } | null>(null);
   const onDoneRef = useRef(onDone);
-  const huntAfterRef = useRef(false);
   const [phase, setPhase] = useState<Phase>("burning");
-  const [progress] = useState(eggProgress);
 
   useEffect(() => {
     onDoneRef.current = onDone;
@@ -410,7 +406,6 @@ export default function DetonationOverlay({
           fade = 1 - clamp01((now - doneAt) / 1000 / FADE_OUT);
           if (fade <= 0) {
             onDoneRef.current();
-            if (huntAfterRef.current) openEggHunt();
             return;
           }
         }
@@ -539,12 +534,9 @@ export default function DetonationOverlay({
           className="absolute inset-0 flex items-center justify-center p-6"
         >
           <div className="flex animate-in flex-col items-center text-center duration-700 fade-in zoom-in-95">
-            <p className="font-pixel-display text-xs tracking-[0.3em] text-orange-300/70 uppercase">
-              Easter egg · {progress.found} of {progress.total} found
-            </p>
             <h2
               id="detonation-title"
-              className="mt-3 font-pixel-display text-4xl tracking-tight text-orange-50 drop-shadow-[0_0_24px_rgb(255_120_40/0.55)] sm:text-6xl"
+              className="font-pixel-display text-4xl tracking-tight text-orange-50 drop-shadow-[0_0_24px_rgb(255_120_40/0.55)] sm:text-6xl"
             >
               You burned it all down.
             </h2>
@@ -560,18 +552,6 @@ export default function DetonationOverlay({
               Rebuild the page
             </button>
             <p className="mt-3 text-xs text-orange-100/40">or press Esc</p>
-            {progress.found < progress.total ? (
-              <button
-                type="button"
-                onClick={() => {
-                  huntAfterRef.current = true;
-                  rebuild();
-                }}
-                className="mt-6 rounded-sm text-xs text-orange-200/70 underline decoration-orange-200/30 underline-offset-4 transition-colors hover:text-orange-100 focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:outline-none"
-              >
-                {progress.total - progress.found} more eggs are hidden. Get clues →
-              </button>
-            ) : null}
           </div>
         </div>
       ) : null}

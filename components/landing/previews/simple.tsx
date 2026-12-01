@@ -1,7 +1,9 @@
 "use client";
 
 import { useDialKit } from "dialkit";
-import { DemonicButton, MinecraftButton, TrollButton } from "@/components/easter-eggs/buttons";
+import { DemonicButton } from "@/components/evil-buttons/demonic-button";
+import { MinecraftButton } from "@/components/evil-buttons/minecraft-button";
+import TrollButton from "@/components/evil-buttons/troll-button";
 import ChromeButton, {
   type ChromeSize,
   type ChromeTone,

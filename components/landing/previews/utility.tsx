@@ -8,7 +8,7 @@ import {
   type RealisticSwitchSize,
   type RealisticSwitchTone,
 } from "@/components/evil-buttons/realistic-switch";
-import { RealisticSwitch } from "@/components/easter-eggs/buttons";
+import { RealisticSwitch } from "@/components/evil-buttons/realistic-switch";
 import { LiveProps } from "./live-props";
 
 export function CommandButtonPreview() {
