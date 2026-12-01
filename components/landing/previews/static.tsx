@@ -4,17 +4,15 @@ import { useIsDarkMode } from "@/hooks/use-app-theme";
 import { RevealButton } from "@/components/evil-buttons/reveal-button";
 import { HoldButton } from "@/components/evil-buttons/hold-button";
 import { SlideToDetonate } from "@/components/detonation/slide-to-detonate";
-import {
-  BrutalButton,
-  ConfettiButton,
-  DemonicButton,
-  DoubtButton,
-  EvilEyeButton,
-  GlitchButton,
-  MinecraftButton,
-  RealisticSwitch,
-  TrollButton,
-} from "@/components/easter-eggs/buttons";
+import { BrutalButton } from "@/components/evil-buttons/brutal-button";
+import { ConfettiButton } from "@/components/evil-buttons/confetti-button";
+import { DemonicButton } from "@/components/evil-buttons/demonic-button";
+import { DoubtButton } from "@/components/evil-buttons/doubt-button";
+import EvilEyeButton from "@/components/evil-buttons/evil-eye-button";
+import { GlitchButton } from "@/components/evil-buttons/glitch-button";
+import { MinecraftButton } from "@/components/evil-buttons/minecraft-button";
+import { RealisticSwitch } from "@/components/evil-buttons/realistic-switch";
+import TrollButton from "@/components/evil-buttons/troll-button";
 import { CooldownButton } from "@/components/evil-buttons/cooldown-button";
 import { MorphStatusButton } from "@/components/evil-buttons/morph-status-button";
 import DitherButton from "@/components/evil-buttons/dither-button";

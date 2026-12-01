@@ -2,12 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { findEgg } from "@/components/easter-eggs/eggs";
-import {
-  DETONATE_EVENT,
-  type DetonationDetail,
-  type DetonationOrigin,
-} from "./events";
+import { DETONATE_EVENT, type DetonationOrigin } from "./events";
 
 // Only fetched once something actually detonates.
 const DetonationOverlay = dynamic(() => import("./detonation-overlay"), {
@@ -15,7 +10,7 @@ const DetonationOverlay = dynamic(() => import("./detonation-overlay"), {
 });
 
 /**
- * Easter egg host: listens for `detonatePage()` (fired by the site's
+ * Listens for `detonatePage()` (fired by the site's
  * SlideToDetonate) and burns the page down from that point.
  */
 export function PageDetonation() {
@@ -23,9 +18,7 @@ export function PageDetonation() {
 
   useEffect(() => {
     const onDetonate = (event: Event) => {
-      const { detail } = event as CustomEvent<DetonationDetail>;
-      // The overlay's end card announces it, so no toast.
-      findEgg(detail.egg);
+      const { detail } = event as CustomEvent<DetonationOrigin>;
       // One fire at a time.
       setOrigin((current) => current ?? { x: detail.x, y: detail.y });
     };

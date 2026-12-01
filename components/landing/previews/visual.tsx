@@ -1,12 +1,10 @@
 "use client";
 import { useDialKit } from "dialkit";
 
-import {
-  BrutalButton,
-  ConfettiButton,
-  EvilEyeButton,
-  GlitchButton,
-} from "@/components/easter-eggs/buttons";
+import { BrutalButton } from "@/components/evil-buttons/brutal-button";
+import { ConfettiButton } from "@/components/evil-buttons/confetti-button";
+import EvilEyeButton from "@/components/evil-buttons/evil-eye-button";
+import { GlitchButton } from "@/components/evil-buttons/glitch-button";
 import DitherButton from "@/components/evil-buttons/dither-button";
 import { AquaButton } from "@/components/evil-buttons/aqua-button";
 import { FrameButton } from "@/components/evil-buttons/frame-button";

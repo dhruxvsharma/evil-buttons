@@ -19,17 +19,15 @@ import { CopyButton } from "./evil-buttons/copy-button";
 import { RevealButton } from "./evil-buttons/reveal-button";
 import { HoldButton } from "./evil-buttons/hold-button";
 import { SlideToDetonate } from "./detonation/slide-to-detonate";
-import {
-  BrutalButton,
-  ConfettiButton,
-  DemonicButton,
-  DoubtButton,
-  EvilEyeButton,
-  GlitchButton,
-  MinecraftButton,
-  RealisticSwitch,
-  TrollButton,
-} from "./easter-eggs/buttons";
+import { BrutalButton } from "./evil-buttons/brutal-button";
+import { ConfettiButton } from "./evil-buttons/confetti-button";
+import { DemonicButton } from "./evil-buttons/demonic-button";
+import { DoubtButton } from "./evil-buttons/doubt-button";
+import EvilEyeButton from "./evil-buttons/evil-eye-button";
+import { GlitchButton } from "./evil-buttons/glitch-button";
+import { MinecraftButton } from "./evil-buttons/minecraft-button";
+import { RealisticSwitch } from "./evil-buttons/realistic-switch";
+import TrollButton from "./evil-buttons/troll-button";
 import { MorphStatusButton } from "./evil-buttons/morph-status-button";
 import { CooldownButton } from "./evil-buttons/cooldown-button";
 import { AshBurstButton } from "./evil-buttons/ash-burst-button";
